@@ -1,0 +1,170 @@
+/* --- CSS TEMA: BIRU CERAH & PINK (RESPONSIF) --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0E1117;
+    color: #FFFFFF;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    background-color: #161B22;
+    border: 2px solid #00D2FF; /* Biru Cerah */
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.2);
+    position: relative;
+}
+
+.pink-text {
+    color: #FF66B2 !important;
+}
+
+h1, h2, h3 {
+    color: #00D2FF;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Form Login & Input */
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #A3B3C2;
+    font-size: 14px;
+}
+
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 12px;
+    background-color: #0E1117;
+    border: 1px solid #FF66B2; /* Border Pink */
+    border-radius: 6px;
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+input:focus, select:focus {
+    border-color: #00D2FF;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 210, 255, 0.5);
+}
+
+/* Tombol Utama (Pink) */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #FF66B2; /* Pink */
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #00D2FF; /* Hover Biru Cerah */
+    color: #000000;
+}
+
+/* Navigasi Menu Grid Responsif */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #FF66B2;
+    padding-bottom: 15px;
+}
+
+.menu-btn {
+    background-color: #0E1117;
+    color: #00D2FF;
+    border: 1px solid #30363D;
+    padding: 10px 5px;
+    font-size: 13px;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-top: 0;
+    cursor: pointer;
+}
+
+.menu-btn.active {
+    background-color: #FF66B2;
+    color: #FFFFFF;
+    border-color: #FF66B2;
+}
+
+/* Kotak Konten & Soal Kuis */
+.card {
+    background-color: #0E1117;
+    border: 1px solid #30363D;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.soal-card {
+    background-color: #0E1117;
+    border-left: 4px solid #FF66B2;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.opsi-label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Footer Kredit */
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #00D2FF;
+    font-size: 13px;
+    color: #E6EDF3;
+}
+
+.biodata-box {
+    border: 1px solid #FF66B2;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #0E1117;
+    margin-top: 10px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVITAS HP */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .container { padding: 15px; }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .menu-btn { font-size: 12px; padding: 8px 4px; }
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Fungsi Limit - Biru Cerah & Pink</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div id="login-page">
+        <h1>🔑 Login <span class="pink-text">Aplikasi</span></h1>
+        <div class="input-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="input-nama" placeholder="Masukkan Nama">
+        </div>
+        <div class="input-group">
+            <label>NPM</label>
+            <input type="text" id="input-npm" placeholder="Masukkan NPM">
+        </div>
+        <div class="input-group">
+            <label>Kelas</label>
+            <input type="text" id="input-kelas" placeholder="Masukkan Kelas">
+        </div>
+        <button onclick="prosesLogin()">Masuk Aplikasi</button>
+    </div>
+
+    <div id="main-page" class="hidden">
+        <div id="user-info" style="font-size: 13px; color: #FF66B2; margin-bottom: 15px; text-align: center; font-weight: bold;"></div>
+        
+        <div class="menu-grid">
+            <button class="menu-btn active" onclick="bukaMenu(1)">1. Materi</button>
+            <button class="menu-btn" onclick="bukaMenu(2)">2. NPM</button>
+            <button class="menu-btn" onclick="bukaMenu(3)">3. Dosen</button>
+            <button class="menu-btn" onclick="bukaMenu(4)">4. Kelas</button>
+            <button class="menu-btn" onclick="bukaMenu(5)">5. Kalkulator</button>
+            <button class="menu-btn" onclick="bukaMenu(6)">6. 50 Soal</button>
+        </div>
+
+        <div id="menu-1" class="menu-content">
+            <h2>📚 Materi Fungsi Limit</h2>
+            <div class="card">
+                <p><b>A. Definisi Limit</b><br>Limit fungsi menggambarkan perilaku suatu fungsi ketika variabelnya mendekati nilai tertentu tetapi tidak benar-benar mencapainya.</p><br>
+                <p><b>B. Metode Substitusi Langsung</b><br>Metode paling dasar dengan langsung memasukkan nilai x = c ke fungsi f(x). Jika hasilnya terdefinisi (bukan 0/0), maka itu adalah nilai limitnya.</p><br>
+                <p><b>C. Metode Pemfaktoran</b><br>Jika disubstitusi menghasilkan 0/0, fungsi pembilang dan penyebut harus difaktorkan untuk menghilangkan komponen pembuat nol.</p>
+            </div>
+        </div>
+
+        <div id="menu-2" class="menu-content hidden">
+            <h2>🆔 NPM Pembuat Aplikasi</h2>
+            <div class="card" style="text-align: center;">
+                <p style="font-size: 18px; color: #00D2FF;">Nomor Pokok Mahasiswa (NPM):</p>
+                <p style="font-size: 24px; font-weight: bold; color: #FF66B2; margin-top: 10px;">202557201011</p>
+            </div>
+        </div>
+
+        <div id="menu-3" class="menu-content hidden">
+            <h2>👩‍🏫 Dosen Pengampu</h2>
+            <div class="card" style="text-align: center;">
+                <p style="font-size: 18px; color: #00D2FF;">Mata Kuliah Diampu Oleh:</p>
+                <p style="font-size: 22px; font-weight: bold; color: #FF66B2; margin-top: 10px;">KAMARIAH, S.Pd., M.Pd</p>
+            </div>
+        </div>
+
+        <div id="menu-4" class="menu-content hidden">
+            <h2>🏫 Kelas Pembuat</h2>
+            <div class="card" style="text-align: center;">
+                <p style="font-size: 18px; color: #00D2FF;">Kelas Terdaftar:</p>
+                <p style="font-size: 26px; font-weight: bold; color: #FF66B2; margin-top: 10px;">KELAS A</p>
+            </div>
+        </div>
+
+        <div id="menu-5" class="menu-content hidden">
+            <h2>🧮 Kalkulator Limit</h2>
+            <div class="card">
+                <div class="input-group">
+                    <label>Pilih Jenis Rumus</label>
+                    <select id="tipe-limit" onchange="toggleKalkulator()">
+                        <option value="substitusi">Substitusi Langsung (ax + b)</option>
+                        <option value="pemfaktoran">Pemfaktoran (x² - c²) / (x - c)</option>
+                    </select>
+                </div>
+                <div id="form-substitusi">
+                    <div class="input-group"><label>Nilai Koefisien a</label><input type="number" id="calc-a" value="2"></div>
+                    <div class="input-group"><label>Nilai Konstanta b</label><input type="number" id="calc-b" value="5"></div>
+                </div>
+                <div class="input-group">
+                    <label>Nilai x mendekati (c)</label>
+                    <input type="number" id="calc-c" value="3">
+                </div>
+                <button onclick="prosesHitung()">Jalankan Kalkulator</button>
+                <div id="hasil-kalkulator" style="margin-top: 15px; padding: 12px; text-align: center; font-weight: bold; color: #FF66B2;"></div>
+            </div>
+        </div>
+
+        <div id="menu-6" class="menu-content hidden">
+            <h2>📝 Kuis 50 Soal Pilihan Ganda</h2>
+            <p style="font-size: 12px; color: #A3B3C2; text-align: center; margin-bottom: 15px;">Sumber Buku: Saptorni, K. 2020. Ringkasan Matematika SMA: Panduan Lengkap dan Praktis.</p>
+            <div id="box-soal"></div>
+            <button onclick="kalkulasiNilaiKuis()">Kirim Jawaban Akhir</button>
+            <div id="score-output" style="margin-top: 20px; text-align: center; font-size: 20px; font-weight: bold; color: #00D2FF;"></div>
+        </div>
+
+        <div class="footer">
+            <center><b class="pink-text">INFORMASI APLIKASI & KREDIT</b></center>
+            <div class="biodata-box">
+                <b>NAMA:</b> RIDWANIKA DINDA FEBRIANI, Dr. KAMARIAH, S.Pd., M.Pd.<br>
+                <b>NPM:</b> 202557201011<br>
+                <b>KELAS:</b> A<br>
+                <b>JURUSAN:</b> SISTEM INFORMASI<br>
+                <b>FAKULTAS:</b> TEKNIK<br>
+                <b>UNIVERSITAS:</b> UNIVERSITAS MUSAMUS<br>
+                <b>DOSEN PENGAMPU:</b> KAMARIAH, S.Pd., M.Pd
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
